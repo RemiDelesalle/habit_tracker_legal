@@ -142,6 +142,28 @@ h1, h2, h3 { text-wrap: balance; }
 .legal .scroll tr:last-child td { border-bottom: 0; }
 .todo { border: 1px dashed var(--amber); color: var(--amber) !important; border-radius: 8px; padding: 10px 14px; background: rgba(232, 178, 74, .07); }
 
+/* ---------- Liste d’attente iOS ---------- */
+.ios-page { padding: 64px 0 88px; }
+.waitlist { max-width: 720px; margin: 0 auto; padding: 32px 28px; }
+.waitlist-heading { display: grid; gap: 22px; align-items: start; margin-bottom: 30px; }
+.waitlist h1 { font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 12px; }
+.waitlist-heading p { color: var(--muted); margin: 0; max-width: 52ch; }
+.waitlist-form { display: grid; gap: 12px; }
+.waitlist-form > label:first-child { font-size: .95rem; font-weight: 600; }
+.waitlist-form input[type="email"] { width: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); font: inherit; }
+.waitlist-form input[type="email"]::placeholder { color: #718096; }
+.waitlist-form input[type="email"]:hover { border-color: #364158; }
+.waitlist-form input[type="email"]:focus { border-color: var(--green); }
+.waitlist-form .consent { display: grid; grid-template-columns: 20px 1fr; gap: 10px; align-items: start; color: #c3ccdb; font-size: .9rem; line-height: 1.5; margin: 8px 0 10px; }
+.waitlist-form input[type="checkbox"] { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--green); }
+.waitlist-form .btn { width: 100%; cursor: pointer; }
+.form-message { min-height: 1.65em; margin: 4px 0 0; color: var(--green); text-align: center; }
+@media (min-width: 640px) {
+  .waitlist { padding: 40px; }
+  .waitlist-heading { grid-template-columns: auto 1fr; }
+  .waitlist-form .btn { width: auto; justify-self: start; }
+}
+
 /* ---------- Pied de page ---------- */
 .site-footer { border-top: 1px solid var(--line); padding: 28px 0 36px; color: #6f7b90; font-size: .85rem; text-align: center; }
 .site-footer .wrap { display: grid; gap: 12px; justify-items: center; }

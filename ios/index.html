@@ -1,23 +1,61 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Habitelo sur iOS</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b120e">
+<title>Habitelo arrive bientôt sur iOS</title>
+<meta name="description" content="Inscrivez-vous pour être prévenu(e) dès la sortie d’Habitelo sur l’App Store.">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
 </head>
 <body>
-  <form id="f">
-    <h1>Habitelo arrive bientôt sur iOS</h1>
-    <p>Laisse ton email pour être prévenu(e) dès la sortie sur l'App Store.</p>
-    <input id="email" type="email" required placeholder="ton@email.com">
-    <label>
-      <input id="consent" type="checkbox" required>
-      J'accepte d'être contacté(e) par email uniquement pour être prévenu(e) de la sortie sur iOS.
-      <a href="politique-de-confidentialite.html">Politique de confidentialité</a>
-    </label>
-    <button type="submit">Me prévenir</button>
-    <p id="msg"></p>
-  </form>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Habitelo, retour à l’accueil"><img src="../images/logo-48.png" width="40" height="40" alt=""><span>Habit<em>elo</em></span></a>
+    <nav class="nav" aria-label="Informations légales"><a href="../mentions-legales.html">Mentions légales</a><a href="../politique-de-confidentialite.html">Politique de confidentialité</a><a href="../cgu.html">Conditions d’utilisation</a></nav>
+    <details class="menu">
+      <summary aria-label="Ouvrir le menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <ul><li><a href="../mentions-legales.html">Mentions légales</a></li><li><a href="../politique-de-confidentialite.html">Politique de confidentialité</a></li><li><a href="../cgu.html">Conditions d’utilisation</a></li></ul>
+    </details>
+  </div>
+</header>
+<main id="contenu" class="ios-page">
+  <div class="wrap">
+    <section class="panel waitlist" aria-labelledby="ios-titre">
+      <div class="waitlist-heading">
+        <span class="icon big" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.79 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.09ZM12.03 7.25C11.88 5.02 13.69 3.18 15.77 3c.29 2.58-2.34 4.5-3.74 4.25Z"/></svg></span>
+        <div>
+          <h1 id="ios-titre">Habitelo arrive bientôt sur iOS</h1>
+          <p>Laissez votre email pour être prévenu(e) dès la sortie sur l’App Store.</p>
+        </div>
+      </div>
+      <form id="f" class="waitlist-form">
+        <label for="email">Votre adresse email</label>
+        <input id="email" type="email" required autocomplete="email" placeholder="ton@email.com">
+        <label class="consent">
+          <input id="consent" type="checkbox" required>
+          <span>J’accepte d’être contacté(e) par email uniquement pour être prévenu(e) de la sortie sur iOS. <a href="../politique-de-confidentialite.html">Politique de confidentialité</a></span>
+        </label>
+        <button class="btn btn-primary" type="submit">Me prévenir</button>
+        <p id="msg" class="form-message" aria-live="polite"></p>
+      </form>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>Habitelo <span aria-hidden="true">•</span> Tous droits réservés</div>
+    <ul>
+      <li><a href="../suppression-compte.html">Supprimer mon compte</a></li>
+      <li><a href="../mentions-legales.html">Mentions légales</a></li>
+      <li><a href="../politique-de-confidentialite.html">Politique de confidentialité</a></li>
+      <li><a href="../cgu.html">CGU</a></li>
+    </ul>
+  </div>
+</footer>
   <script>
     const SB_URL = "https://TON-PROJET.supabase.co";
     const ANON = "TA_CLE_ANON";
