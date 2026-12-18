@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habitelo sur iOS</title>
+</head>
+<body>
+  <form id="f">
+    <h1>Habitelo arrive bientôt sur iOS</h1>
+    <p>Laisse ton email pour être prévenu(e) dès la sortie sur l'App Store.</p>
+    <input id="email" type="email" required placeholder="ton@email.com">
+    <label>
+      <input id="consent" type="checkbox" required>
+      J'accepte d'être contacté(e) par email uniquement pour être prévenu(e) de la sortie sur iOS.
+      <a href="politique-de-confidentialite.html">Politique de confidentialité</a>
+    </label>
+    <button type="submit">Me prévenir</button>
+    <p id="msg"></p>
+  </form>
+  <script>
+    const SB_URL = "https://TON-PROJET.supabase.co";
+    const ANON = "TA_CLE_ANON";
+    document.getElementById("f").onsubmit = async (e) => {
+      e.preventDefault();
+      const r = await fetch(`${SB_URL}/rest/v1/ios_waitlist`, {
+        method: "POST",
+        headers: {
+          apikey: ANON,
+          Authorization: `Bearer ${ANON}`,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal",
+        },
+        body: JSON.stringify({
+          email: document.getElementById("email").value,
+          source: new URLSearchParams(location.search).get("src"),
+        }),
+      });
+      document.getElementById("msg").textContent =
+        r.ok || r.status === 409
+          ? "C'est noté, merci !"
+          : "Une erreur est survenue, réessaie.";
+    };
+  </script>
+</body>
+</html>
