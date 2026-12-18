@@ -57,27 +57,44 @@
   </div>
 </footer>
   <script>
-    const SB_URL = "https://TON-PROJET.supabase.co";
-    const ANON = "TA_CLE_ANON";
-    document.getElementById("f").onsubmit = async (e) => {
+    const SB_URL = "https://pmmjxtvhxjwpczzfdypu.supabase.co";
+    const KEY = "sb_publishable_oV1qBBP94wGLYIuFVTLdbw_Oeq8fqw2";
+
+    const form = document.getElementById("f");
+    const msg = document.getElementById("msg");
+
+    form.onsubmit = async (e) => {
       e.preventDefault();
-      const r = await fetch(`${SB_URL}/rest/v1/ios_waitlist`, {
-        method: "POST",
-        headers: {
-          apikey: ANON,
-          Authorization: `Bearer ${ANON}`,
-          "Content-Type": "application/json",
-          Prefer: "return=minimal",
-        },
-        body: JSON.stringify({
-          email: document.getElementById("email").value,
-          source: new URLSearchParams(location.search).get("src"),
-        }),
-      });
-      document.getElementById("msg").textContent =
-        r.ok || r.status === 409
-          ? "C'est noté, merci !"
-          : "Une erreur est survenue, réessaie.";
+      const btn = form.querySelector("button[type=submit]");
+      btn.disabled = true;
+      msg.textContent = "";
+
+      const email = document.getElementById("email").value.trim().toLowerCase();
+      const src = (new URLSearchParams(location.search).get("src") || "")
+        .slice(0, 40) || null;
+
+      try {
+        const r = await fetch(`${SB_URL}/rest/v1/ios_waitlist`, {
+          method: "POST",
+          headers: {
+            apikey: KEY,
+            "Content-Type": "application/json",
+            Prefer: "return=minimal",
+          },
+          body: JSON.stringify({ email, source: src }),
+        });
+
+        if (r.ok || r.status === 409) {
+          msg.textContent = "C'est noté, merci !";
+          form.reset();
+        } else {
+          msg.textContent = "Une erreur est survenue, réessayez.";
+          btn.disabled = false;
+        }
+      } catch (err) {
+        msg.textContent = "Connexion impossible, réessayez.";
+        btn.disabled = false;
+      }
     };
   </script>
 </body>
