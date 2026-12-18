@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Habitelo</title>
+</head>
+<body>
+  <p>Redirection en cours…</p>
+  <p><a id="fallback" href="/">Continuer</a></p>
+  <script>
+    (function () {
+      var PLAY_ID = "com.remidelesalle.habittracker";
+
+      var parts = location.pathname.split("/").filter(Boolean);
+      var last = parts[parts.length - 1];
+      var source = (new URLSearchParams(location.search).get("s")
+        || (last !== "go" ? last : "") || "inconnu").toLowerCase();
+      if (!/^[a-z0-9-]{1,40}$/.test(source)) source = "inconnu";
+
+      var ua = navigator.userAgent || "";
+      var isIOS = /iphone|ipad|ipod/i.test(ua) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+      var target;
+      if (isIOS) {
+        target = "/ios/?src=" + encodeURIComponent(source);
+      } else {
+        var ref = encodeURIComponent(
+          "utm_source=" + source + "&utm_medium=social&utm_campaign=launch");
+        target = "https://play.google.com/store/apps/details?id=" +
+          PLAY_ID + "&referrer=" + ref;
+      }
+
+      document.getElementById("fallback").href = target;
+      location.replace(target);
+    })();
+  </script>
+</body>
+</html>
